@@ -30,7 +30,7 @@ La composizione _non è commutativa_, ovvero $g composizione f eq.not f composiz
 
 Dato l'insieme $A$, la *funzione identità* su $A$ è la funzione $i_A: A arrow.long A$ tale che: $ forall a in A quad i_A (a) = a, $ quindi è una funzione che mappa ogni elemento in se stesso.
 
-Grazie a questa, diamo una definizione alternativa di funzione inversa: data $f: A arrow.long B$ biiettiva, la sua inversa è l'unica funzione $f^(-1): B arrow.long A$ che soddisfa la relazione: $ f composizione f^(-1) = f^(-1) composizione f = id_A. $
+Grazie a questa, diamo una definizione alternativa di funzione inversa: data $f: A arrow.long B$ biiettiva, la sua inversa è l'unica funzione $f^(-1): B arrow.long A$ che soddisfa la relazione: $ f composizione f^(-1) = id_B and f^(-1) composizione f = id_A. $
 
 Introduciamo la notazione $f(a) arrow.b$ per indicare che la funzione $f$ è definita per l'input $a$, mentre la notazione $f(a) arrow.t$ per indicare la situazione opposta.
 
