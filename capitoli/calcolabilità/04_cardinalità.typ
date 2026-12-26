@@ -164,7 +164,7 @@ Il primo insieme che vediamo è l'*insieme delle parti* di $NN$, detto anche _po
   Questo è assurdo perché abbiamo assunto che $P(NN)$ fosse numerabile, quindi $ P(NN) tilde.not NN . qedhere $
 ]
 
-Visto questo teorema possiamo concludere che: $ P(NN) tilde [0,1] tilde overset(RR, .). $
+Visto questo teorema è ragionevole concludere (e si può dimostrare) che: $ P(NN) tilde [0,1] tilde overset(RR, .). $
 
 === Insieme delle funzioni
 
