@@ -1,0 +1,10 @@
+#!/bin/sh
+set -e
+
+# Skip if no Typst source is staged (add other patterns if needed, e.g. '*.bib' '*.png')
+if git diff --cached --quiet -- '*.typ'; then
+  exit 0
+fi
+
+typst compile appunti.typ appunti.pdf
+git add appunti.pdf
