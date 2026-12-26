@@ -1,6 +1,7 @@
 // Setup
 
 #import "../alias.typ": *
+#import "@preview/fletcher:0.5.8": diagram, node, edge
 
 #import "@local/typst-theorems:1.0.0": *
 #show: thmrules.with(qed-symbol: $square.filled$)
@@ -23,7 +24,61 @@ Vediamo una rappresentazione grafica della funzione di Cantor.
 
 #v(12pt)
 
-#figure(image("assets/cantor-01.svg", width: 50%))
+#figure({
+  let azzurro = rgb("#007fff")
+  let passo = 11.5mm
+  let lato = 8mm
+
+  // Centro della cella (riga, colonna), con -1 per le intestazioni
+  let pos(r, c) = (c * passo, -r * passo)
+  let cella(r, c, body) = node(pos(r, c), body, width: lato, height: lato, fill: white, layer: 1)
+  let sopra(r, c) = (c * passo, -r * passo + lato / 2)
+  let sotto(r, c) = (c * passo, -r * passo - lato / 2)
+  let freccia(da, a, ..args) = edge(da, a, "-|>", stroke: azzurro, layer: 0, snap-to: (none, none), ..args)
+
+  let valori = (
+    ($1$, $3$, $6$, $10$, []),
+    ($2$, $5$, $9$, [], []),
+    ($4$, $8$, [], [], []),
+    ($7$, [], [], [], []),
+    ($11$, [], [], [], []),
+  )
+
+  set text(size: 9pt)
+
+  diagram(
+    spacing: 0pt,
+    node-stroke: 0.6pt,
+    node-inset: 0pt,
+    edge-stroke: 0.6pt,
+
+    // Intestazioni
+    cella(-1, -1, []),
+    edge((-passo - lato / 2, passo + lato / 2), (-passo + lato / 2, passo - lato / 2), "-", layer: 2, snap-to: (none, none)),
+    node((-passo + 1.7mm, passo + 1.7mm), $y$, stroke: none, layer: 2),
+    node((-passo - 1.7mm, passo - 1.7mm), $x$, stroke: none, layer: 2),
+    ..range(5).map(i => (cella(-1, i, $#i$), cella(i, -1, $#i$))).flatten(),
+
+    // Valori
+    ..valori.enumerate().map(((r, riga)) => riga.enumerate().map(((c, v)) => cella(r, c, v))).flatten(),
+
+    // Puntini
+    ..range(-1, 6).map(i => cella(i, 5, $dots$)).flatten(),
+    ..range(-1, 5).map(i => cella(5, i, $dots$)).flatten(),
+
+    // Enumerazione delle diagonali
+    freccia(sotto(0, 0), sopra(1, 0)),
+    ..range(1, 4)
+      .map(z => (
+        ..range(z).map(y => freccia(sopra(z - y, y), sotto(z - y - 1, y + 1))),
+        freccia(sotto(0, z), sopra(z + 1, 0)),
+      ))
+      .flatten(),
+    freccia(sopra(4, 0), sotto(0, 4), dash: "dashed"),
+    freccia(sotto(0, 4), sopra(5, 0), dash: "dashed"),
+    freccia(sopra(5, 0), sotto(0, 5), dash: "dashed"),
+  )
+})
 
 #v(12pt)
 
@@ -46,7 +101,44 @@ Cerchiamo di formalizzare la costruzione di questi numeri, dato che non è molto
 
 #v(12pt)
 
-#figure(image("assets/cantor-02.svg", width: 40%))
+#figure({
+  let azzurro = rgb("#007fff")
+  let passo = 15mm
+
+  // Centro della cella (riga, colonna), con -1 per le intestazioni
+  let pos(r, c) = (c * passo, -r * passo)
+  let cella(r, c, body) = node(pos(r, c), body, width: passo, height: passo)
+  let freccia(da, a, ..args) = edge(da, a, "<|-|>", stroke: azzurro, snap-to: (none, none), ..args)
+
+  let valori = (
+    ([], [], []),
+    ([], [], cantor($x$, $y$)),
+    ([], [], []),
+    (cantor($x + y$, $0$), [], []),
+  )
+
+  set text(size: 9pt)
+
+  diagram(
+    spacing: 0pt,
+    node-stroke: 0.6pt,
+    node-inset: 0pt,
+    edge-stroke: 0.6pt,
+
+    // Intestazioni
+    ..($0$, $dots$, $y$).enumerate().map(((c, v)) => cella(-1, c, v)),
+    ..($dots$, $x$, $dots$, $x + y$).enumerate().map(((r, v)) => cella(r, -1, v)),
+
+    // Valori
+    ..valori.enumerate().map(((r, riga)) => riga.enumerate().map(((c, v)) => cella(r, c, v))).flatten(),
+
+    // Distanze tra le due celle
+    freccia((0mm, 1.75 * passo), (2 * passo, 1.75 * passo), label: $y$, label-side: left),
+    freccia((-1.75 * passo, -3 * passo), (-1.75 * passo, -passo), label: $y$, label-side: left),
+    freccia((0.5 * passo, -2.5 * passo), (1.5 * passo, -1.5 * passo)),
+    freccia((0.5 * passo, -3 * passo), (2 * passo, -1.5 * passo), bend: -45deg, label: $y$, label-side: right),
+  )
+})
 
 #v(12pt)
 
@@ -56,7 +148,44 @@ Chiamiamo $x+ y = z$ e con la prossima immagine osserviamo un'altra proprietà.
 
 #v(12pt)
 
-#figure(image("assets/cantor-03.svg", width: 15%))
+#figure({
+  let passo = 9.5mm
+  let lato = 5.5mm
+
+  // Centro della cella (riga, colonna), con -1 per le intestazioni
+  let cella(r, c, body) = node((c * passo, -r * passo), body, width: lato, height: lato)
+  let freccia(da, a, tipo, colore) = edge(da, a, tipo, stroke: colore, snap-to: (none, none))
+
+  let righe = ($0$, $1$, $2$, $3$, $4$, $5$, $dots$)
+  let valori = ($1$, $2$, $4$, $7$, $11$, $16$, $dots$)
+
+  set text(size: 8pt)
+
+  diagram(
+    spacing: 0pt,
+    node-stroke: 0.6pt,
+    node-inset: 0pt,
+    edge-stroke: 0.6pt,
+
+    // Celle
+    cella(-1, 0, $0$),
+    cella(-1, 1, $dots$),
+    ..range(7).map(r => (cella(r, -1, righe.at(r)), cella(r, 0, valori.at(r)), cella(r, 1, $dots$))).flatten(),
+
+    // Somma di z e del valore precedente
+    ..range(1, 7)
+      .map(r => (
+        freccia(
+          (-passo + lato / 2, -r * passo + lato / 2),
+          (-lato / 2, -(r - 1) * passo - lato / 2),
+          "<|-|>",
+          rgb("#007fff"),
+        ),
+        freccia((-passo + lato / 2, -r * passo), (-lato / 2, -r * passo), "-|>", rgb("#009900")),
+      ))
+      .flatten(),
+  )
+})
 
 #v(12pt)
 
@@ -173,7 +302,7 @@ Un metodo molto utile delle liste è quello che ritorna la sua *lunghezza*:
   ```
 ]
 
-Infine, definiamo la funzione *proiezione* come: $ op(pi)(t,n) = cases(-1 quad & text("se") t > op("length")(n) or t lt.eq 0 \ x_t & text("altrimenti")) $
+Infine, definiamo la funzione *proiezione* come: $ op(pi)(t,n) = cases(-1 quad & text("se") t > op("length")(n) or t lt.eq 0, x_t & text("altrimenti")) $
 
 e la sua implementazione:
 
@@ -202,7 +331,27 @@ Consideriamo il seguente grafo.
 
 #v(12pt)
 
-#figure(image("assets/grafo.svg", width: 25%))
+#figure(
+  diagram(
+    spacing: 0pt,
+    node-stroke: 0.6pt,
+    node-shape: circle,
+    edge-stroke: 1.2pt,
+
+    // Vertici
+    node((-16mm, 0mm), $1$, radius: 4mm, name: <v1>),
+    node((0mm, 16mm), $2$, radius: 4mm, name: <v2>),
+    node((0mm, -16mm), $3$, radius: 4mm, name: <v3>),
+    node((16mm, 0mm), $4$, radius: 4mm, name: <v4>),
+
+    // Archi
+    edge(<v1>, <v2>, "-"),
+    edge(<v1>, <v3>, "-"),
+    edge(<v1>, <v4>, "-"),
+    edge(<v2>, <v3>, "-"),
+    edge(<v3>, <v4>, "-"),
+  ),
+)
 
 #v(12pt)
 

@@ -1,6 +1,7 @@
 // Setup
 
 #import "../alias.typ": *
+#import "@preview/fletcher:0.5.8": diagram, node, edge, shapes
 
 #import "@preview/algo:0.3.6": code
 
@@ -43,7 +44,40 @@ Allora definiamo $ comp(h, g_1, dots, g_k) : NN^n arrow.long NN $ la funzione ta
 
 #v(12pt)
 
-#figure(image("assets/composizione.svg", width: 50%))
+#figure({
+  let freccia(da, a) = edge(da, a, "-|>", snap-to: (none, none))
+
+  diagram(
+    spacing: 0pt,
+    node-stroke: 0.6pt,
+    edge-stroke: 0.6pt,
+
+    // Input
+    node((0mm, 0mm), $wstato(x) in NN^n$, width: 20mm, height: 10mm, fill: rgb("#f8cecc")),
+
+    // Funzioni intermedie
+    node((-30mm, -25mm), $g_k (wstato(x))$, width: 20mm, height: 10mm, fill: rgb("#fff2cc")),
+    node((30mm, -25mm), $g_1 (wstato(x))$, width: 20mm, height: 10mm, fill: rgb("#fff2cc")),
+    edge((-15mm, -25mm), (15mm, -25mm), "-", stroke: (thickness: 1.2pt, dash: "loosely-dotted")),
+
+    // Funzione di composizione
+    node(
+      (0mm, -50mm),
+      $h(g_1 (wstato(x)), dots, g_k (wstato(x)))$,
+      width: 38mm,
+      height: 10mm,
+      fill: rgb("#d5e8d4"),
+    ),
+
+    // Frecce
+    ..(-30mm, 0mm, 30mm)
+      .map(x => (
+        freccia((0mm, -5mm), (x, -20mm)),
+        freccia((x, -30mm), (0mm, -45mm)),
+      ))
+      .flatten(),
+  )
+})
 
 #v(12pt)
 
@@ -120,7 +154,7 @@ Vediamo come è definita RICPRIM:
 
   Quindi abbiamo $Psi_w (wstato(x)) = comp(h, g_1, dots, g_k)(wstato(x))$.
 
-  Per RP, assumiamo che $h, g in ricprim$ siano while programmabili, allora esistono $H,G in wprogrammi$ tali che $Psi_H = h$ e $Psi_G = g$. Le funzioni ricorsive primitive le possiamo vedere come delle iterazioni che, partendo dal caso base $G$, mano a mano compongono con $H$ fino a quando non si raggiunge $y$ (escluso). Mostriamo un programma WHILE che calcola $ rp(h, g) = f(wstato(x),y) = cases(g(wstato(x)) & "se" y=0 \ h(f(wstato(x), y-1), y-1, wstato(x)) quad & "se" y>0) quad . $
+  Per RP, assumiamo che $h, g in ricprim$ siano while programmabili, allora esistono $H,G in wprogrammi$ tali che $Psi_H = h$ e $Psi_G = g$. Le funzioni ricorsive primitive le possiamo vedere come delle iterazioni che, partendo dal caso base $G$, mano a mano compongono con $H$ fino a quando non si raggiunge $y$ (escluso). Mostriamo un programma WHILE che calcola $ rp(h, g) = f(wstato(x),y) = cases(g(wstato(x)) & "se" y=0, h(f(wstato(x), y-1), y-1, wstato(x)) quad & "se" y>0) quad . $
 
   #code(
     fill: luma(240),
@@ -185,7 +219,65 @@ Anche in questo caso, "vince" ancora WHILE, perché ci sono funzioni in $overset
 
 #v(12pt)
 
-#figure(image("assets/calcolabilità-venn.svg", width: 100%))
+#figure({
+  let u = 0.235mm // Unità di misura del disegno
+  let insieme(x, y, rx, ry, fill, stroke) = node(
+    (x * u, -y * u),
+    width: 2 * rx * u,
+    height: 2 * ry * u,
+    shape: shapes.ellipse,
+    fill: fill,
+    stroke: 0.8pt + stroke,
+  )
+  let etichetta(x, y, body) = node((x * u, -y * u), body)
+  let punto(x, y) = node((x * u, -y * u), radius: 0.6mm, shape: circle, fill: black)
+
+  let sigla(colore, body) = text(font: "Arial", weight: "bold", fill: colore, body)
+  let apice(body) = super(typographic: false, body)
+  let verde = rgb("#26a269")
+  let rosso = rgb("#e01b24")
+  let viola = rgb("#813d9c")
+  let azzurro = rgb("#3584e4")
+  let blu = rgb("#1a5fb4")
+
+  set text(size: 9pt)
+
+  diagram(
+    spacing: 0pt,
+    node-inset: 0pt,
+
+    // Insiemi, dal più grande al più piccolo
+    insieme(335, 239, 335, 238.7, rgb("#f8cecc"), rgb("#b85450")),
+    insieme(240, 239, 230, 163.9, rgb("#dae8fc"), rgb("#6c8ebf")),
+    insieme(163, 239, 143, 101.9, rgb("#ffe6cc"), rgb("#d79b00")),
+    insieme(110, 239, 80, 55, rgb("#d5e8d4"), rgb("#82b366")),
+
+    // Nomi degli insiemi
+    etichetta(363, 39, sigla(blu)[F(WHILE) = F(RAM)]),
+    etichetta(
+      245,
+      109,
+      sigla(verde)[ELEM]
+        + apice(sigla(rosso)[COMP] + sigla(black)[,] + sigla(viola)[RP])
+        + sigla(blu, " = ")
+        + sigla(azzurro)[RICPRIM]
+        + sigla(blu, " = F(FOR)"),
+    ),
+    etichetta(170, 159, sigla(verde)[ELEM] + apice(sigla(rosso)[COMP])),
+    etichetta(110, 209, sigla(verde)[ELEM]),
+    etichetta(110, 247, align(center, text(font: "New Computer Modern", style: "italic")[Successore \ Zero \ Proiezione])),
+    etichetta(378, 239)[Funzioni totali],
+    etichetta(573, 239)[Funzioni parziali],
+
+    // Esempi
+    etichetta(180, 301, $f(x) = x + 2$),
+    punto(180, 314),
+    etichetta(280, 347, $italic("somma")(x, y) = x + y$),
+    punto(280, 364),
+    etichetta(420, 408, $cal(A)(m, n) = italic("Ackermann")$),
+    punto(420, 424),
+  )
+})
 
 #v(12pt)
 
@@ -274,7 +366,31 @@ Viene naturale chiedersi se vale la relazione inversa, cioè se $F(mwhile) subse
 
   #v(12pt)
 
-  #figure(image("assets/funzione-stato-prossimo.svg", width: 70%))
+  #figure({
+    let freccia(da, a) = edge((da, -3mm), (a, -16mm), "-|>", snap-to: (none, none))
+
+    diagram(
+      spacing: 0pt,
+      node-inset: 0pt,
+      edge-stroke: 0.6pt,
+
+      node((0mm, 0mm), $f_C (x) = y$),
+      node(
+        (0mm, -20mm),
+        $[|C|]("Pro"(0, x), dots, "Pro"(20, x)) = ("Pro"(0, y), dots, "Pro"(20, y))$,
+      ),
+
+      // Componenti di x
+      freccia(-1mm, -33mm),
+      freccia(-1mm, -22mm),
+      freccia(-1mm, -11mm),
+
+      // Componenti di y
+      freccia(8mm, 16mm),
+      freccia(8mm, 27mm),
+      freccia(8mm, 38mm),
+    )
+  })
 
   #v(12pt)
 
