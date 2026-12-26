@@ -41,7 +41,7 @@ La classe di equivalenza $[J_n]_tilde$ identifica tutti gli insiemi di $cal(U)$ 
 == Cardinalità infinita
 
 L'altra classe di cardinalità è quella delle *cardinalità infinite*, ovvero gli insiemi non in relazione con $J_n$. Questi insiemi sono divisibili in:
-- insiemi *numerabili*;
+- Insiemi finiti o con cardinalità $aleph_0$ (detti *numerabili*);
 - insiemi *non numerabili*.
 
 Analizziamo le due tipologie separatamente.
