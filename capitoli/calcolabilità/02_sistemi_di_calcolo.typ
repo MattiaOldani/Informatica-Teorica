@@ -83,6 +83,6 @@ Un approccio sfrutta la *cardinalità* dei due insiemi. Con _cardinalità_ si in
 
 Sembra un ottimo approccio, ma presenta alcuni problemi: infatti, funziona solo quando l'insieme è finito, mentre è molto fragile quando si parla di insiemi infiniti.
 
-Ad esempio, gli insiemi $NN$ dei numeri naturali e $PP$ dei numeri naturali pari sono tali che $PP subset.neq NN$, ma hanno cardinalità $|NN| = |PP| = infinity$.
+Ad esempio, gli insiemi $NN$ dei numeri naturali e $PP$ dei numeri naturali pari sono tali che $PP subset.neq NN$, ma hanno cardinalità $|NN| = |PP| = aleph_0$.
 
 Ci serve dare una definizione diversa di cardinalità, visto che possono esistere "_infiniti più fitti/densi di altri_", come abbiamo visto nell'esempio precedente.
