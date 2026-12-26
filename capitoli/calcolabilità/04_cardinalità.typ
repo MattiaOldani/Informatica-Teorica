@@ -48,7 +48,7 @@ Analizziamo le due tipologie separatamente.
 
 === Insiemi numerabili
 
-Un insieme $A$ è numerabile se e solo se $A tilde NN$, ovvero $A in [NN]_tilde$.
+Un insieme $A$ non finito è numerabile se e solo se $A tilde NN$, ovvero $A in [NN]_tilde$.
 
 Gli insiemi numerabili vengono detti anche "*listabili*", in quanto è possibile elencare _tutti_ gli elementi dell'insieme $A$ tramite una regola, la funzione $f$ biettiva tra $NN$ e $A$. Grazie alla funzione $f$, è possibile elencare gli elementi di $A$ formando l'insieme: $ A = {f(0), space f(1), space dots}. $ Questo insieme è esaustivo, dato che elenca ogni elemento dell'insieme $A$ senza perderne nessuno.
 
