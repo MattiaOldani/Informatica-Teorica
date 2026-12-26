@@ -59,7 +59,7 @@ Tra gli insiemi numerabili più famosi troviamo:
 
 === Insiemi non numerabili
 
-Gli *insiemi non numerabili* sono insiemi a cardinalità infinita ma che non sono listabili come gli insiemi numerabili: sono "più fitti" di $NN$. Questo significa che ogni lista generata mancherebbe di qualche elemento e, quindi, non sarebbe esaustiva di tutti gli elementi dell'insieme. 
+Gli *insiemi non numerabili* sono insiemi a cardinalità infinita ma che non sono listabili come gli insiemi numerabili: sono "più fitti" di $NN$. Questo significa che ogni lista generata mancherebbe di qualche elemento e, quindi, non sarebbe esaustiva di tutti gli elementi dell'insieme.
 
 Il più famoso insieme non numerabile è l'insieme dei numeri reali $RR$.
 
@@ -115,7 +115,9 @@ Il più famoso insieme non numerabile è l'insieme dei numeri reali $RR$.
   #v(12pt)
 
   In realtà, questo approccio ci permette di dire che $RR$ è isomorfo a qualsiasi segmento di lunghezza maggiore di 0.\
-  La stessa biiezione vale anche sull'intervallo chiuso $[0,1]$, utilizzando la "compattificazione" $overset(RR, .) = RR union {plus.minus infinity}$ e mappando $0$ su $-infinity$ e $1$ su $+infinity$.
+  La stessa biiezione vale anche sull'intervallo chiuso $[0,1]$, utilizzando la "compattificazione" $overset(RR, .) = RR union {plus.minus infinity}$ e mappando $0$ su $-infinity$ e $1$ su $+infinity$.\
+  L'idea è che $forall p in (0,1). exists y in RR$ tale che $(p, y)$ appartiene alla circonferenza, Quindi per tutti i punti dell'intervallo ci sarà una mappatura, dato che è sempre possibile costruire una retta a partire da due punti.\
+  L'altro lato è dimostrare che per ogni $q in RR$ esiste la mappatura a un punto dell'intervallo, ma è banale per l'ultimo punto sollevato in precedenza, ci basta costruire la retta che passa per $q$ e per $C$, questa retta passerà per un punto $(a, b)$ della circonferenza, avremo quindi messo in relazione $(q, a)$.
 
   [2] Continuiamo dimostrando che $NN tilde.not (0,1)$: serve dimostrare che l'intervallo $(0,1)$ non è listabile, quindi che ogni lista che scrivo manca di almeno un elemento e per farlo proveremo a "costruire" proprio questo elemento.\ Per assurdo, sia $NN tilde (0,1)$. Allora, possiamo listare gli elementi di $(0,1)$ esaustivamente come: $ 0.& space a_(00) space a_(01) space a_(02) space dots \ 0.& space a_(10) space a_(11) space a_(12) space dots \ 0.& space a_(20) space a_(21) space a_(22) space dots \ 0.& space dots quad , $ dove con $a_(i j)$ indichiamo la cifra di posto $j$ dell'$i$-esimo elemento della lista.
 
