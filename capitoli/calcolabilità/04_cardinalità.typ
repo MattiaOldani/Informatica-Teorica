@@ -57,8 +57,6 @@ Tra gli insiemi numerabili più famosi troviamo:
 - numeri interi $ZZ$, generati con la biiezione $f(n) = (-1)^n (frac(n + (n mod 2), 2))$;
 - numeri razionali $QQ$.
 
-Gli insiemi numerabili hanno cardinalità $aleph_0$ (si legge _"aleph zero"_).
-
 === Insiemi non numerabili
 
 Gli *insiemi non numerabili* sono insiemi a cardinalità infinita ma che non sono listabili come gli insiemi numerabili: sono "più fitti" di $NN$. Questo significa che ogni lista generata mancherebbe di qualche elemento e, quindi, non sarebbe esaustiva di tutti gli elementi dell'insieme.
