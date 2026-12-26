@@ -235,7 +235,7 @@ Estendiamo adesso il risultato all'interno insieme $NN$, ovvero:
   Questa funzione è anch'essa biiettiva, quindi i due insiemi sono isomorfi.
 ]
 
-Grazie a questi risultati si può dimostrare anche che $QQ tilde NN$, infatti i numeri razionali li possiamo rappresentare come coppie $("num", "den")$ e, in generale, tutte le tuple sono isomorfe a $NN$, basta iterare in qualche modo la funzione coppia di Cantor.
+Grazie a questi risultati si può dimostrare anche che $QQ tilde NN$, infatti possiamo rappresentare i numeri razionali come coppie $("num", "den")$ e, in generale, tutte le tuple sono isomorfe a $NN$, basta iterare in qualche modo la funzione coppia di Cantor.
 
 == Dimostrazione $dati tilde NN$
 
