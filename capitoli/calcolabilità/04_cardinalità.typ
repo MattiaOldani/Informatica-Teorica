@@ -1,6 +1,7 @@
 // Setup
 
 #import "../alias.typ": *
+#import "@preview/fletcher:0.5.8": diagram, node, edge
 
 #import "@local/typst-theorems:1.0.0": *
 #show: thmrules.with(qed-symbol: $square.filled$)
@@ -81,9 +82,37 @@ Il più famoso insieme non numerabile è l'insieme dei numeri reali $RR$.
 
   L'intersezione tra l'asse reale e la retta finale è il punto mappato.
 
-  #v(-36pt)
+  #v(12pt)
 
-  #figure(image("assets/biiezione.svg", width: 70%))
+  #figure({
+  let rosso = (paint: rgb("#f66151"), thickness: 1pt, dash: "dashed")
+  let linea(da, a, ..args) = edge(da, a, "-", snap-to: (none, none), ..args)
+
+  let r = 24mm // Raggio della circonferenza
+  let x = -16mm // Punto da mappare, rispetto al centro C
+  let y = -r * calc.sin(calc.acos(x / r)) // Intersezione con la circonferenza
+  let retta = -2 * r // Altezza dell'asse reale
+
+  diagram(
+    spacing: 0pt,
+    edge-stroke: 0.6pt,
+
+    // Intervallo (0,1) e semicirconferenza
+    linea((-r, 0mm), (r, 0mm)),
+    linea((-r, 0mm), (r, 0mm), bend: -90deg, stroke: (dash: "dashed")),
+    node((-r, 3mm), $0$),
+    node((0mm, 3mm), $C$),
+    node((r, 3mm), $1$),
+
+    // Asse reale
+    linea((-56mm, retta), (56mm, retta), stroke: 0.8pt),
+    node((55mm, retta + 3mm), $RR$),
+
+    // Costruzione del punto mappato
+    linea((x, 0mm), (x, y), stroke: rosso),
+    linea((0mm, 0mm), (x * (retta / y), retta), stroke: rosso),
+  )
+})
 
   #v(12pt)
 

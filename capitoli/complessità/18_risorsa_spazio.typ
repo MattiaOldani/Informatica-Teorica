@@ -1,6 +1,7 @@
 // Setup
 
 #import "../alias.typ": *
+#import "@preview/fletcher:0.5.8": diagram, node, edge
 
 
 // Capitolo
@@ -23,8 +24,83 @@ Per avere complessità anche sublineari, potremmo modificare leggermente la macc
 
 #v(12pt)
 
-// Da sistemare
-#figure(image("assets/dtm-doppio-nastro.svg", width: 65%))
+#figure({
+  let lato = 8mm
+  let centro = 3.5 * lato // Asse del controllo e dell'interruzione
+  let lavoro = -52mm // Altezza del nastro di lavoro
+  let corsivo = text.with(font: "New Computer Modern", style: "italic")
+  let linea(..punti) = edge(..punti, "-", snap-to: (none, none))
+
+  // Nastro con una cella interrotta, larga il doppio, tra la terza e la quarta
+  let nastro(y, simboli) = {
+    let (su, giu) = (y + lato / 2, y - lato / 2)
+
+    for (i, simbolo) in simboli.enumerate() {
+      let colonna = if i < 3 { i } else { i + 2 }
+      (node((colonna * lato, y), simbolo, width: lato, height: lato, stroke: 0.6pt),)
+    }
+
+    // Bordi e interruzione
+    for (inizio, fine, dx) in ((2.5 * lato, centro, -0.7mm), (4.5 * lato, centro, 0.7mm)) {
+      (
+        linea((inizio, su), (fine + dx + 1mm, su)),
+        linea((inizio, giu), (fine + dx - 1mm, giu)),
+        linea(
+          (fine + dx + 1mm, su),
+          (fine + dx - 1mm, y),
+          (fine + dx + 1mm, y),
+          (fine + dx - 1mm, giu),
+        ),
+      )
+    }
+  }
+
+  diagram(
+    spacing: 0pt,
+    node-inset: 0pt,
+    edge-stroke: 0.6pt,
+    edge-corner-radius: none,
+
+    // Nastro di lettura
+    ..nastro(0mm, ($cent$, $x_1$, $x_2$, $x_n$, $dollar$)),
+    node((6.5 * lato + 24mm, 0mm), corsivo[nastro di sola lettura]),
+
+    // Nastro di lavoro, illimitato a destra
+    ..nastro(lavoro, ([],) * 5),
+    linea((6.5 * lato, lavoro + lato / 2), (7.8 * lato, lavoro + lato / 2)),
+    linea((6.5 * lato, lavoro - lato / 2), (7.8 * lato, lavoro - lato / 2)),
+    node((7.15 * lato, lavoro), $dots.c$),
+    node((7.8 * lato + 18mm, lavoro), corsivo[nastro di lavoro]),
+
+    // Controllo a stati finiti
+    node(
+      (centro, lavoro / 2),
+      align(center, corsivo[controllo \ a \ stati finiti]),
+      width: 26mm,
+      height: 16mm,
+      stroke: 0.6pt,
+    ),
+
+    // Testine
+    edge(
+      (centro, lavoro / 2 + 8mm),
+      (centro, lavoro / 2 + 15mm),
+      (lato, lavoro / 2 + 15mm),
+      (lato, -lato / 2),
+      "-|>",
+      snap-to: (none, none),
+    ),
+    edge(
+      (centro, lavoro / 2 - 8mm),
+      (centro, lavoro / 2 - 15mm),
+      (lato, lavoro / 2 - 15mm),
+      (lato, lavoro + lato / 2),
+      "-|>",
+      snap-to: (none, none),
+    ),
+    node((centro + 22mm, lavoro / 2 + 13mm), corsivo[testina di sola lettura]),
+  )
+})
 
 #v(12pt)
 
@@ -36,7 +112,7 @@ La definizione formale di questa nuova macchina è $ M = (Q, Sigma union {cent, 
 + modifica il nastro di lavoro;
 + comanda il moto delle due testine.
 
-Anche la definizione di configurazione va leggermente modificata: ora, infatti, una *configurazione* di $M$ è una quadrupla $ C = angle.l q, i, j, w angle.r $ in cui:
+Anche la definizione di configurazione va leggermente modificata: ora, infatti, una *configurazione* di $M$ è una quadrupla $ C = chevron.l q, i, j, w chevron.r $ in cui:
 - $q$ è lo stato corrente;
 - $i$ e $j$ sono le posizioni della testina di input e della testina di lavoro;
 - $w$ è il contenuto non blank del nastro di lavoro.

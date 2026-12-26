@@ -1,6 +1,7 @@
 // Setup
 
 #import "../alias.typ": *
+#import "@preview/fletcher:0.5.8": diagram, node, edge, shapes
 
 #import "@local/typst-theorems:1.0.0": *
 #show: thmrules.with(qed-symbol: $square.filled$)
@@ -223,7 +224,38 @@ Come sono messi i due insiemi?
 
 Poco fa abbiamo mostrato come $A = {x in NN bar.v phi_x (x) arrow.b}$ sia un insieme ricorsivamente numerabile ma non ricorsivo, ma allora vale $ "Ricorsivi" subset "Ricorsivamente numerabili" . $
 
-#figure(image("assets/ricorsivi-rnumerabili-1.svg", width: 50%))
+#figure(
+  diagram(
+    spacing: 0pt,
+    node-inset: 0pt,
+
+    // Ricorsivamente numerabili
+    node(
+      (0mm, 0mm),
+      width: 80mm,
+      height: 44mm,
+      shape: shapes.ellipse,
+      fill: rgb("#f8cecc"),
+      stroke: 0.8pt + rgb("#b85450"),
+    ),
+    node((0mm, 14.5mm), text(font: "Arial", fill: rgb("#cc0000"))[Ricorsivamente numerabili]),
+
+    // Ricorsivi
+    node(
+      (-14mm, -4mm),
+      width: 40mm,
+      height: 27mm,
+      shape: shapes.ellipse,
+      fill: rgb("#d5e8d4"),
+      stroke: 0.8pt + rgb("#82b366"),
+    ),
+    node((-14mm, -4mm), text(font: "Arial", fill: rgb("#26a269"))[Ricorsivi]),
+
+    // Insiemi di esempio
+    node((20mm, 3.5mm), $A$),
+    node((20mm, -0.5mm), radius: 0.4mm, shape: circle, fill: black),
+  ),
+)
 
 _Esistono insiemi che non sono ricorsivamente numerabili?_
 
@@ -307,7 +339,40 @@ In generale, questo teorema ci fornisce uno strumento molto interessante per stu
 
 #v(12pt)
 
-#figure(image("assets/ricorsivi-rnumerabili-2.svg", width: 50%))
+#figure(
+  diagram(
+    spacing: 0pt,
+    node-inset: 0pt,
+
+    // Ricorsivamente numerabili
+    node(
+      (0mm, 0mm),
+      width: 80mm,
+      height: 44mm,
+      shape: shapes.ellipse,
+      fill: rgb("#f8cecc"),
+      stroke: 0.8pt + rgb("#b85450"),
+    ),
+    node((0mm, 14.5mm), text(font: "Arial", fill: rgb("#cc0000"))[Ricorsivamente numerabili]),
+
+    // Ricorsivi
+    node(
+      (-14mm, -4mm),
+      width: 40mm,
+      height: 27mm,
+      shape: shapes.ellipse,
+      fill: rgb("#d5e8d4"),
+      stroke: 0.8pt + rgb("#82b366"),
+    ),
+    node((-14mm, -4mm), text(font: "Arial", fill: rgb("#26a269"))[Ricorsivi]),
+
+    // Insiemi di esempio
+    node((20mm, 3.5mm), $A$),
+    node((20mm, -0.5mm), radius: 0.4mm, shape: circle, fill: black),
+    node((49mm, 14mm), $A^C$),
+    node((49mm, 10mm), radius: 0.4mm, shape: circle, fill: black),
+  ),
+)
 
 #v(12pt)
 

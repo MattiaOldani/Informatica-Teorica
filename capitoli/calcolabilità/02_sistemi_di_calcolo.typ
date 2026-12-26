@@ -1,6 +1,7 @@
 // Setup
 
 #import "../alias.typ": *
+#import "@preview/fletcher:0.5.8": diagram, node, edge
 
 
 // Capitolo
@@ -13,7 +14,32 @@ Un *sistema di calcolo* lo possiamo vedere come una _black-box_ che prende in in
 
 #v(12pt)
 
-#figure(image("assets/architettura-von-neumann.svg", width: 20%))
+#figure(
+  diagram(
+    node-stroke: 0.6pt,
+    edge-stroke: 0.6pt,
+    spacing: 0pt,
+
+    // Ingressi
+    node((0mm, 0mm), $P$, width: 10mm, height: 10mm,
+      fill: rgb("#f2cfcf"), name: <p>),
+    node((20mm, 0mm), $x$, width: 10mm, height: 10mm,
+      fill: rgb("#f2cfcf"), name: <x>),
+
+    // Calcolatore
+    node((10mm, -25mm), text(font: "Arial", size: 14pt)[*Calcolatore*],
+      width: 40mm, height: 20mm, fill: rgb("#fdf0cd"), name: <calc>),
+
+    // Uscita
+    node((10mm, -50mm), $y slash bot$, width: 20mm, height: 10mm,
+      fill: rgb("#d7e8d5"), name: <out>),
+
+    // Frecce
+    edge(<p>, (0mm, -15mm), "-|>"),
+    edge(<x>, (20mm, -15mm), "-|>"),
+    edge(<calc>, <out>, "-|>"),
+  ),
+)
 
 #v(12pt)
 
@@ -57,6 +83,6 @@ Un approccio sfrutta la *cardinalità* dei due insiemi. Con _cardinalità_ si in
 
 Sembra un ottimo approccio, ma presenta alcuni problemi: infatti, funziona solo quando l'insieme è finito, mentre è molto fragile quando si parla di insiemi infiniti.
 
-Ad esempio, gli insiemi $NN$ dei numeri naturali e $PP$ dei numeri naturali pari sono tali che $PP subset.neq NN$, ma hanno cardinalità $|NN| = |PP| = infinity$.
+Ad esempio, gli insiemi $NN$ dei numeri naturali e $PP$ dei numeri naturali pari sono tali che $PP subset.neq NN$, ma hanno cardinalità $|NN| = |PP| = aleph_0$.
 
 Ci serve dare una definizione diversa di cardinalità, visto che possono esistere "_infiniti più fitti/densi di altri_", come abbiamo visto nell'esempio precedente.

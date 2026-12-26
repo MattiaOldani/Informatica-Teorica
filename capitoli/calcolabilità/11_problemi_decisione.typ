@@ -1,6 +1,7 @@
 // Setup
 
 #import "../alias.typ": *
+#import "@preview/fletcher:0.5.8": diagram, node, edge
 
 #import "@local/typst-theorems:1.0.0": *
 #show: thmrules.with(qed-symbol: $square.filled$)
@@ -86,7 +87,21 @@ Sia $Pi$ problema di decisione con istanza $x in D$ e domanda $p(x)$. $Pi$ è *d
 
 #v(12pt)
 
-#figure(image("assets/decidibilità.svg", width: 50%))
+#figure(
+  diagram(
+    spacing: 0pt,
+    edge-stroke: 0.6pt,
+
+    node((0mm, 0mm), $forall x in D$, name: <x>),
+    node((26mm, 0mm), text(size: 14pt, $P_Pi$), width: 14mm, height: 10mm, stroke: 0.6pt, name: <p>),
+    node((61mm, 9mm), $1 quad "se" p(x)$, name: <si>),
+    node((61mm, -9mm), $0 quad "se" not p(x)$, name: <no>),
+
+    edge(<x>, <p>, "-|>"),
+    edge((33mm, 0mm), (47mm, 9mm), "-|>", snap-to: (none, none)),
+    edge((33mm, 0mm), (47mm, -9mm), "-|>", snap-to: (none, none)),
+  ),
+)
 
 #v(12pt)
 
