@@ -15,6 +15,8 @@ Vediamo prima due intuizioni (che saranno da dimostrare):
 - $programmi tilde NN$: identifichiamo ogni programma con un numero, ad esempio la sua codifica in binario;
 - $dati tilde NN$: anche qui, identifichiamo ogni dato con la sua codifica in binario.
 
+Entrambe le intuizioni si basano sull'impossibilità di rappresentare nella realtà una quantità non enumerabile di dati e programmi, è stato infatti detto in precedenza che i programmi sono sequenze di istruzioni, per avere un insieme non enumerabile di programmi dovremmo avere un numero non finito di istruzioni.
+
 In altre parole, i programmi e i dati non sono più dei numeri naturali $NN$.
 
 Questo ci permette di dire che: $ F(cal(C)) tilde programmi tilde NN tilde.not NN_bot^NN tilde dati_bot^dati. $
