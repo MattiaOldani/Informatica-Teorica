@@ -36,7 +36,7 @@ La definizione formale di questa nuova macchina è $ M = (Q, Sigma union {cent, 
 + modifica il nastro di lavoro;
 + comanda il moto delle due testine.
 
-Anche la definizione di configurazione va leggermente modificata: ora, infatti, una *configurazione* di $M$ è una quadrupla $ C = angle.l q, i, j, w angle.r $ in cui:
+Anche la definizione di configurazione va leggermente modificata: ora, infatti, una *configurazione* di $M$ è una quadrupla $ C = chevron.l q, i, j, w chevron.r $ in cui:
 - $q$ è lo stato corrente;
 - $i$ e $j$ sono le posizioni della testina di input e della testina di lavoro;
 - $w$ è il contenuto non blank del nastro di lavoro.

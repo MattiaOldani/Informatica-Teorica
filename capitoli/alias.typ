@@ -20,7 +20,7 @@
 
 #let cantor(..params) = {
   let add = params.pos().join(", ")
-  $angle.l add angle.r$
+  $chevron.l add chevron.r$
 }
 #let cantorsin = $op("sin")$
 #let cantordes = $op("des")$

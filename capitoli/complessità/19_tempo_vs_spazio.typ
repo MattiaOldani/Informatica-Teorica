@@ -54,7 +54,7 @@ Notiamo che, in una DTM $M$, un loop si verifica quando visitiamo una configuraz
 
   Sappiamo che $dtime$ è calcolabile dal numero di volte che viene utilizzata la funzione transizione $delta$. Date $C_i$ e $C_j$ con $i eq.not j$, vale $C_i eq.not C_j$: infatti, se fossero uguali saremmo entrati in un loop. Di conseguenza, calcolando la cardinalità dell'insieme contenente tutte le configurazioni possibili, troviamo anche un upper bound per la risorsa tempo.
 
-  Ricordiamo che una configurazione è una quadrupla $ angle.l q,i,j,w angle.r $ formata da:
+  Ricordiamo che una configurazione è una quadrupla $ chevron.l q,i,j,w chevron.r $ formata da:
   - $q$ stato della macchina;
   - $i,j$ posizioni delle due testine;
   - $w$ valore sul nastro di lavoro.
