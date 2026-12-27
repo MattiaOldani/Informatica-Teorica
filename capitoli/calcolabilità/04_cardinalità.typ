@@ -41,23 +41,21 @@ La classe di equivalenza $[J_n]_tilde$ identifica tutti gli insiemi di $cal(U)$ 
 == Cardinalità infinita
 
 L'altra classe di cardinalità è quella delle *cardinalità infinite*, ovvero gli insiemi non in relazione con $J_n$. Questi insiemi sono divisibili in:
-- insiemi *numerabili*;
+- Insiemi finiti o con cardinalità $aleph_0$ (detti *numerabili*);
 - insiemi *non numerabili*.
 
 Analizziamo le due tipologie separatamente.
 
 === Insiemi numerabili
 
-Un insieme $A$ è numerabile se e solo se $A tilde NN$, ovvero $A in [NN]_tilde$.
+Un insieme $A$ non finito è numerabile se e solo se $A tilde NN$, ovvero $A in [NN]_tilde$.
 
-Gli insiemi numerabili vengono detti anche "*listabili*", in quanto è possibile elencare _tutti_ gli elementi dell'insieme $A$ tramite una regola, la funzione $f$ biettiva tra $NN$ e $A$. Grazie alla funzione $f$, è possibile elencare gli elementi di $A$ formando l'insieme: $ A = {f(0), space f(1), space dots}. $ Questo insieme è esaustivo, dato che elenca ogni elemento dell'insieme $A$ senza perderne nessuno.
+Gli insiemi numerabili vengono detti anche "*listabili*", in quanto è possibile elencare _tutti_ gli elementi dell'insieme $A$ tramite una regola, la funzione $f$ biettiva tra $NN$ e $A$. Grazie alla funzione $f$, è possibile elencare gli elementi di $A$ formando l'insieme: $ A = f(NN) $ Questo insieme è esaustivo, dato che elenca ogni elemento dell'insieme $A$ senza perderne nessuno.
 
 Tra gli insiemi numerabili più famosi troviamo:
 - numeri pari $PP$ e numeri dispari $DD$;
 - numeri interi $ZZ$, generati con la biiezione $f(n) = (-1)^n (frac(n + (n mod 2), 2))$;
 - numeri razionali $QQ$.
-
-Gli insiemi numerabili hanno cardinalità $aleph_0$ (si legge _"aleph zero"_).
 
 === Insiemi non numerabili
 
@@ -117,7 +115,9 @@ Il più famoso insieme non numerabile è l'insieme dei numeri reali $RR$.
   #v(12pt)
 
   In realtà, questo approccio ci permette di dire che $RR$ è isomorfo a qualsiasi segmento di lunghezza maggiore di 0.\
-  La stessa biiezione vale anche sull'intervallo chiuso $[0,1]$, utilizzando la "compattificazione" $overset(RR, .) = RR union {plus.minus infinity}$ e mappando $0$ su $-infinity$ e $1$ su $+infinity$.
+  La stessa biiezione vale anche sull'intervallo chiuso $[0,1]$, utilizzando la "compattificazione" $overset(RR, .) = RR union {plus.minus infinity}$ e mappando $0$ su $-infinity$ e $1$ su $+infinity$.\
+  L'idea è che $forall p in (0,1). exists y in RR$ tale che $(p, y)$ appartiene alla circonferenza, Quindi per tutti i punti dell'intervallo ci sarà una mappatura, dato che è sempre possibile costruire una retta a partire da due punti.\
+  L'altro lato è dimostrare che per ogni $q in RR$ esiste la mappatura a un punto dell'intervallo, ma è banale per l'ultimo punto sollevato in precedenza, ci basta costruire la retta che passa per $q$ e per $C$, questa retta passerà per un punto $(a, b)$ della circonferenza, avremo quindi messo in relazione $(q, a)$.
 
   [2] Continuiamo dimostrando che $NN tilde.not (0,1)$: serve dimostrare che l'intervallo $(0,1)$ non è listabile, quindi che ogni lista che scrivo manca di almeno un elemento e per farlo proveremo a "costruire" proprio questo elemento.\ Per assurdo, sia $NN tilde (0,1)$. Allora, possiamo listare gli elementi di $(0,1)$ esaustivamente come: $ 0.& space a_(00) space a_(01) space a_(02) space dots \ 0.& space a_(10) space a_(11) space a_(12) space dots \ 0.& space a_(20) space a_(21) space a_(22) space dots \ 0.& space dots quad , $ dove con $a_(i j)$ indichiamo la cifra di posto $j$ dell'$i$-esimo elemento della lista.
 
@@ -164,7 +164,7 @@ Il primo insieme che vediamo è l'*insieme delle parti* di $NN$, detto anche _po
   Questo è assurdo perché abbiamo assunto che $P(NN)$ fosse numerabile, quindi $ P(NN) tilde.not NN . qedhere $
 ]
 
-Visto questo teorema possiamo concludere che: $ P(NN) tilde [0,1] tilde overset(RR, .). $
+Visto questo teorema è ragionevole concludere (e si può dimostrare) che: $ P(NN) tilde [0,1] tilde overset(RR, .). $
 
 === Insieme delle funzioni
 
